@@ -1,0 +1,34 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Java
+**/target/
+*.class
+
+# Maven
+temp-maven/
+
+# Node
+**/node_modules/
+
+# Build
+build/
+dist/
+dist-ssr/
+
+# Uploads
+uploads/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: personal-health-interpreter
+    env: docker
+    dockerContext: ./backend
+    dockerfilePath: Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Set database connection URL from Railway/Render DB
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false # Set actual Gemini key in Render Dashboard

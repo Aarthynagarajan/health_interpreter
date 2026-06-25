@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: health_mysql
+    environment:
+      MYSQL_DATABASE: health_interpreter
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ppassword"]
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - health_network
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: health_backend
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:mysql://db:3306/health_interpreter?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      DATABASE_USER: root
+      DATABASE_PASSWORD: password
+      JWT_SECRET: 407f3f9f9b5d2e345e6f2d4e8c1b9f7a6c5d4e3f2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c
+      GEMINI_API_KEY: mock-key # Change to your actual key in production
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - health_network
+
+volumes:
+  mysql_data:
+
+networks:
+  health_network:
